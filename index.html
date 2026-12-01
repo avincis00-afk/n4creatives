@@ -663,6 +663,14 @@ body[data-view="contact"] .cta::after{
 /* Single-edit prices only in the request sheet; monthly plan prices stay visible */
 .pkg .price,.mini .price{display:none}
 
+/* Sale pricing: old price struck through, new price, discount tag */
+.price .was,#reqPrice .was{margin-right:.4em;color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px;font-size:.78em}
+.price .now{color:var(--teal-pale)}
+.price .off,#reqPrice .off{display:inline-block;vertical-align:.14em;margin-left:.5em;padding:.4em .6em .34em;border-radius:3px;
+  background:linear-gradient(120deg,var(--teal-pale),var(--bronze) 60%,var(--teal-deep));color:var(--ink);
+  font:700 11.5px/1 var(--f-mono);letter-spacing:.08em}
+#reqPrice small{margin-left:.35em;color:var(--mute)}
+
 /* Nav: centered menu, logo left, call button right */
 @media (min-width:921px){
   .nav-in{display:grid;grid-template-columns:1fr auto 1fr;gap:24px}
@@ -1177,7 +1185,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg v">
           <button type="button" class="stage" data-video="media/social-reel-neuberend.mp4" data-poster="media/social-reel-neuberend.jpg" data-title="Social Reel · sample edit" aria-label="Play the Social Reel sample with sound"><span class="frame v has-video"><img class="cv" src="media/social-reel-neuberend.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/social-reel-neuberend.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Social Reel<span class="ai-tag">AI</span></h3><p class="price">$130</p></div>
+            <div class="pkg-head"><h3>Social Reel<span class="ai-tag">AI</span></h3><p class="price"><s class="was">$130</s><span class="now">$110</span><span class="off">&minus;$20</span></p></div>
             <ul class="ticks"><li>Fast, beat-synced</li><li>Kinetic captions</li><li>Reels, TikTok, Shorts</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1186,7 +1194,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg v">
           <button type="button" class="stage" data-video="media/agent-branding.mp4" data-poster="media/agent-branding.jpg" data-title="Agent Branding · sample edit" aria-label="Play the Agent Branding sample with sound"><span class="frame v has-video"><img class="cv" src="media/agent-branding.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/agent-branding.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Agent Branding</h3><p class="price">$150</p></div>
+            <div class="pkg-head"><h3>Agent Branding</h3><p class="price"><s class="was">$150</s><span class="now">$130</span><span class="off">&minus;$20</span></p></div>
             <ul class="ticks"><li>Talking head + b-roll</li><li>Text-driven, subtitled</li><li>Authority &amp; reach</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1195,7 +1203,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg v">
           <button type="button" class="stage" data-video="media/viral-cut.mp4" data-poster="media/viral-cut.jpg" data-title="Viral Cut · sample edit" aria-label="Play the Viral Cut sample with sound"><span class="frame v has-video"><img class="cv" src="media/viral-cut.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/viral-cut.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Viral Cut<span class="ai-tag">AI</span></h3><p class="price">$180</p></div>
+            <div class="pkg-head"><h3>Viral Cut<span class="ai-tag">AI</span></h3><p class="price"><s class="was">$180</s><span class="now">$160</span><span class="off">&minus;$20</span></p></div>
             <ul class="ticks"><li>Hook in the first second</li><li>Trend-driven, bold captions</li><li>Built for shares &amp; reach</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1204,7 +1212,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg h">
           <button type="button" class="stage" data-video="media/cinematic-listing.mp4" data-poster="media/cinematic-listing.jpg" data-title="Cinematic Listing · sample edit" aria-label="Play the Cinematic Listing sample with sound"><span class="frame h has-video fit" style="--ar:16/9"><span class="fill" aria-hidden="true"></span><img class="cv" src="media/cinematic-listing.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/cinematic-listing.mp4" aria-hidden="true"></video><span class="tag tl">16:9</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Cinematic Listing</h3><p class="price">$120</p></div>
+            <div class="pkg-head"><h3>Cinematic Listing</h3><p class="price"><s class="was">$150</s><span class="now">$130</span><span class="off">&minus;$20</span></p></div>
             <ul class="ticks"><li>Story-led, cinematic</li><li>Graded &amp; sound-designed</li><li>Premium visual</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1213,7 +1221,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg h">
           <button type="button" class="stage" data-video="media/walkthrough.mp4" data-poster="media/walkthrough.jpg" data-title="Walkthrough · sample edit" aria-label="Play the Walkthrough sample with sound"><span class="frame h has-video"><img class="cv" src="media/walkthrough.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/walkthrough.mp4" aria-hidden="true"></video><span class="tag tl">16:9</span><span class="tag tr">1080p</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Walkthrough</h3><p class="price">$150</p></div>
+            <div class="pkg-head"><h3>Walkthrough</h3><p class="price"><s class="was">$120</s><span class="now">$100</span><span class="off">&minus;$20</span></p></div>
             <ul class="ticks"><li>Clean, ambient</li><li>Premium visual / Premium sound</li><li>Fastest turnaround</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1693,7 +1701,9 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
   var PAGES={home:'Home',packages:'Packages',retainer:'Retainer',why:'Why N4',contact:'Contact'};
   function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
   function nameOf(card){var h=card.querySelector('h3');if(!h)return {name:'',ai:false};var ai=h.querySelector('.ai-tag');var n=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).replace(/\s+/g,' ').replace(/\bAI$/,'').trim();return {name:n,ai:!!ai}}
-  function priceFor(name){var c=[].slice.call(document.querySelectorAll('.pkg')).find(function(k){return nameOf(k).name===name});return c?txt(c.querySelector('.price')):''}
+  function cardFor(name){return [].slice.call(document.querySelectorAll('.pkg')).find(function(k){return nameOf(k).name===name})}
+  function priceFor(name){var c=cardFor(name);if(!c)return '';return txt(c.querySelector('.price .now')||c.querySelector('.price'))}
+  function wasFor(name){var c=cardFor(name);var w=c&&c.querySelector('.price .was');return w?txt(w):''}
   function ticks(card){return [].slice.call(card.querySelectorAll('.ticks li, .tier ul li')).map(txt)}
   function ref(prefix,name){return prefix+'-'+name.toUpperCase().replace(/[^A-Z0-9]+/g,'').slice(0,12)}
   function num(s){return parseFloat(String(s).replace(/[^0-9.]/g,''))||0}
@@ -1715,18 +1725,23 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
     }
     if(card){
       var nm=nameOf(card), pr2=priceFor(nm.name), fr=[txt(card.querySelector('.tag.tl')),txt(card.querySelector('.tag.tr'))].filter(Boolean).join(' · ');
-      var t=ticks(card);
-      var base=num(pr2), AIR=({'Social Reel':[20,30]})[nm.name]||[15,15], AIP=AIR[0]===AIR[1]?String(AIR[0]):AIR[0]+'–'+AIR[1]; AIL=AIP;
+      var base=num(pr2), wasN=num(wasFor(nm.name)), off=wasN>base?wasN-base:0;
+      var AIR=({'Social Reel':[20,30]})[nm.name]||[15,15], AIP=AIR[0]===AIR[1]?String(AIR[0]):AIR[0]+'–'+AIR[1]; AIL=AIP;
       var d={kind:'edit',eyebrow:'Single edit',title:nm.name,item:nm.name,price:pr2+' per video',unit:base,ref:ref('EDIT',nm.name),aiOpt:nm.ai,
-        rows:[['Service','Single edit, per video'],['Package','<b>'+nm.name+'</b>'+(nm.ai?' · optional AI add-on (+$'+AIP+' / video)':'')],['Price','<span id="reqPrice">'+pr2+' per video</span>'],['Format',fr],['Includes',t.join('<br>')],['Extras','Color correction, music, 2 revision rounds']],
+        rows:[['Price','<span id="reqPrice">'+pr2+' per video</span>'],['Format',fr]],
         lines:[],
-        fields:[NAME].concat(nm.ai?[{id:'rqAI',type:'choice',label:'Edit type',line:'Edit type'}]:[]).concat([QTY('Number of videos','1'),{id:'rqDue',label:'Deadline',type:'date',line:'Deadline',empty:'(flexible)',date:true},LINK('Footage link'),{id:'rqPrj',label:'Property address',type:'text',ph:'Street, city',full:true,line:'Property address',empty:'—'}])};
+        fields:[NAME].concat(nm.ai?[{id:'rqAI',type:'choice',label:'Edit type',line:'Edit type'}]:[]).concat([QTY('Number of videos','1'),{id:'rqDue',label:'Deadline',type:'date',line:'Deadline',empty:'(flexible)',date:true},LINK('Footage link')])};
       d.sync=function(){
         var ai=d.aiOpt&&isAI();d.ai=ai;d.unit=base+(ai?AIR[0]:0);d.unitMax=base+(ai?AIR[1]:0);
-        d.price=(d.unitMax>d.unit?money(d.unit)+'–'+money(d.unitMax):money(d.unit))+' per video'+(ai?' ('+pr2+' + $'+AIP+' AI)':'');
+        var range=d.unitMax>d.unit, now=range?money(d.unit)+'–'+money(d.unitMax):money(d.unit);
+        var wasTxt=off?(range?money(wasN+AIR[0])+'–'+money(wasN+AIR[1]):money(wasN+(ai?AIR[0]:0))):'';
+        d.headline=nm.name+(ai?' (AI-assisted)':'');
+        d.price=now+' per video'+(off?' (was '+wasTxt+', −'+money(off)+' off)':'')+(ai?' · incl. +$'+AIP+' AI':'');
+        d.priceHTML=(off?'<s class="was">'+esc(wasTxt)+'</s>':'')+esc(now)+' per video'+
+          (off?'<span class="off">−'+esc(money(off))+'</span>':'')+(ai?'<small>incl. +$'+esc(AIP)+' AI</small>':'');
         d.item=nm.name+(ai?' + AI':'');d.ref=ref('EDIT',nm.name)+(ai?'-AI':'');
-        d.lines=['Service: Single edit (per video)','Package: '+nm.name+(d.aiOpt?(ai?' · AI-assisted (+$'+AIP+' per video)':' · Standard edit (no AI)'):''),'Price: '+d.price,'Format: '+fr,'Includes: '+t.join('; '),'Extras: color correction, music, 2 revision rounds'];
-        var pe=document.getElementById('reqPrice');if(pe)pe.textContent=d.price;
+        d.lines=['Price: '+d.price,'Format: '+fr];
+        var pe=document.getElementById('reqPrice');if(pe)pe.innerHTML=d.priceHTML;
         ttl.textContent=nm.name+(ai?' + AI':'');
       };
       return d;
@@ -1783,7 +1798,9 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
 
   function compose(d){
     if(d.sync)d.sync();
-    var L=['Hi N4.CREATIVES., I’d like to book this:',''];
+    var L=[(d.kind==='edit'&&d.headline)
+      ?'Hi N4.CREATIVES., I’d like to book '+(/^[aeiou]/i.test(d.headline)?'an ':'a ')+d.headline+' edit:'
+      :'Hi N4.CREATIVES., I’d like to book this:',''];
     L.push('• Client name: '+(fv('rqName')||'(please add your name)'));
     d.lines.forEach(function(l){L.push('• '+l)});
     var tot=document.getElementById('rqTot');
