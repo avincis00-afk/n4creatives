@@ -843,6 +843,11 @@ img.cv.ld{opacity:1}
 
 /* December sale tag. Hidden by default, so if the switch below never runs the
    site simply shows no sale rather than an expired one. */
+/* Headings that must never wrap; the script below shrinks them to fit.
+   max-width:none overrides the 16ch cap that deliberately breaks these
+   headings over two lines. */
+.one-line.one-line{white-space:nowrap;max-width:none}
+
 .sale-big{display:none}
 .sale-on .sale-big{display:inline-block;margin:20px 0 0;padding:.17em .4em .11em;border-radius:5px;
   background:linear-gradient(118deg,var(--teal-pale),var(--bronze) 55%,var(--teal-deep));color:var(--ink);
@@ -919,7 +924,7 @@ document.documentElement.classList.add(window.N4_SALE.on?'sale-on':'sale-over');
       <div class="sec-head">
         <div>
           <p class="eyebrow">Single edits <i>/</i> Per video</p>
-          <h2>Per-video editing.</h2>
+          <h2 class="one-line">Per-video editing.</h2>
           <p class="sale-big">Sale off</p>
         </div>
       </div>
@@ -1929,6 +1934,32 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
        direct user click); we only log the hand-off. The sheet stays open. */
     var go=document.getElementById('reqGo');
     if(go)go.addEventListener('click',function(){push('request/instagram/')});
+  }
+
+  /* Keep .one-line headings on a single line: measure, then scale down to fit.
+     Font-independent, so it holds whether the display face has loaded or not. */
+  var oneLine=[].slice.call(document.querySelectorAll('.one-line'));
+  function fitOne(el){
+    /* Measure against the section's .wrap, not the parent: the parent shrinks to
+       its content, so it would chase the heading down and never settle. */
+    var box=(el.closest&&el.closest('.wrap'))||el.parentNode;if(!box)return;
+    var bs=getComputedStyle(box);
+    var avail=box.clientWidth-(parseFloat(bs.paddingLeft)||0)-(parseFloat(bs.paddingRight)||0);
+    if(avail<40)return;                                    /* hidden view: refit when it shows */
+    var max=parseFloat(el.getAttribute('data-max')||'0');
+    if(!max){el.style.fontSize='';max=parseFloat(getComputedStyle(el).fontSize)||0;if(!max)return;el.setAttribute('data-max',max)}
+    var size=max;el.style.fontSize=size+'px';
+    for(var i=0;i<40&&el.scrollWidth>avail&&size>14;i++){
+      size=Math.max(14,Math.min(size-0.5,size*(avail/el.scrollWidth)));
+      el.style.fontSize=size+'px';
+    }
+  }
+  function fitAll(){oneLine.forEach(fitOne)}
+  if(oneLine.length){
+    fitAll();
+    window.addEventListener('resize',fitAll);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll).catch(function(){});
+    window.addEventListener('load',fitAll);
   }
 
   var bar=document.getElementById('mcta');
