@@ -840,7 +840,24 @@ img.cv.ld{opacity:1}
 .mcta .btn{flex:1;min-width:0;min-height:46px;padding:0 14px;gap:8px;font-size:11.5px;letter-spacing:.12em}
 @media (max-width:700px){.mcta{display:flex}body.has-mcta .foot-base{padding-bottom:64px}}
 @media (prefers-reduced-motion:reduce){.mcta{transition:none}}
+
+/* December sale tag. Hidden by default, so if the switch below never runs the
+   site simply shows no sale rather than an expired one. */
+.sale-tag{display:none}
+.sale-on .sale-tag{display:inline-flex;align-items:center;padding:.52em .7em .46em;border-radius:999px;
+  background:linear-gradient(120deg,var(--teal-pale),var(--bronze) 60%,var(--teal-deep));color:var(--ink);
+  font:700 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.sale-over .price .was{margin:0;color:inherit;text-decoration:none;font-size:inherit}
+.sale-over .price .now,.sale-over .price .off{display:none}
 </style>
+
+<script>
+/* The discount runs to the end of December 2026 and then switches itself off:
+   the tags disappear and the request sheet goes back to the full price. */
+window.N4_SALE={off:20,until:Date.parse('2026-12-31T23:59:59+07:00')};
+window.N4_SALE.on=Date.now()<=window.N4_SALE.until;
+document.documentElement.classList.add(window.N4_SALE.on?'sale-on':'sale-over');
+</script>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -907,7 +924,7 @@ img.cv.ld{opacity:1}
         <article class="mini v">
           <button type="button" class="stage" data-video="media/social-reel-neuberend.mp4" data-poster="media/social-reel-neuberend.jpg" data-title="Social Reel · sample edit" aria-label="Play the Social Reel sample with sound"><span class="frame v has-video"><img class="cv" src="media/social-reel-neuberend.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/social-reel-neuberend.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="mini-body">
-            <div class="mini-head"><h3>Social Reel<span class="ai-tag">AI</span></h3></div>
+            <div class="mini-head"><h3>Social Reel<span class="ai-tag">AI</span></h3><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Fast, beat-synced</li><li>Kinetic captions</li><li>Reels, TikTok, Shorts</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Select <span class="arr">→</span></a>
           </div>
@@ -915,7 +932,7 @@ img.cv.ld{opacity:1}
         <article class="mini v">
           <button type="button" class="stage" data-video="media/agent-branding.mp4" data-poster="media/agent-branding.jpg" data-title="Agent Branding · sample edit" aria-label="Play the Agent Branding sample with sound"><span class="frame v has-video"><img class="cv" src="media/agent-branding.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/agent-branding.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="mini-body">
-            <div class="mini-head"><h3>Agent Branding</h3></div>
+            <div class="mini-head"><h3>Agent Branding</h3><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Talking head + b-roll</li><li>Text-driven, subtitled</li><li>Authority &amp; reach</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Select <span class="arr">→</span></a>
           </div>
@@ -923,7 +940,7 @@ img.cv.ld{opacity:1}
         <article class="mini v">
           <button type="button" class="stage" data-video="media/viral-cut.mp4" data-poster="media/viral-cut.jpg" data-title="Viral Cut · sample edit" aria-label="Play the Viral Cut sample with sound"><span class="frame v has-video"><img class="cv" src="media/viral-cut.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/viral-cut.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="mini-body">
-            <div class="mini-head"><h3>Viral Cut<span class="ai-tag">AI</span></h3></div>
+            <div class="mini-head"><h3>Viral Cut<span class="ai-tag">AI</span></h3><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Hook in the first second</li><li>Trend-driven, bold captions</li><li>Built for shares &amp; reach</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Select <span class="arr">→</span></a>
           </div>
@@ -931,7 +948,7 @@ img.cv.ld{opacity:1}
         <article class="mini h">
           <button type="button" class="stage" data-video="media/cinematic-listing.mp4" data-poster="media/cinematic-listing.jpg" data-title="Cinematic Listing · sample edit" aria-label="Play the Cinematic Listing sample with sound"><span class="frame h has-video fit" style="--ar:16/9"><span class="fill" aria-hidden="true"></span><img class="cv" src="media/cinematic-listing.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/cinematic-listing.mp4" aria-hidden="true"></video><span class="tag tl">16:9</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="mini-body">
-            <div class="mini-head"><h3>Cinematic Listing</h3></div>
+            <div class="mini-head"><h3>Cinematic Listing</h3><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Story-led, cinematic</li><li>Graded &amp; sound-designed</li><li>Premium visual</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Select <span class="arr">→</span></a>
           </div>
@@ -939,7 +956,7 @@ img.cv.ld{opacity:1}
         <article class="mini h">
           <button type="button" class="stage" data-video="media/walkthrough.mp4" data-poster="media/walkthrough.jpg" data-title="Walkthrough · sample edit" aria-label="Play the Walkthrough sample with sound"><span class="frame h has-video"><img class="cv" src="media/walkthrough.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/walkthrough.mp4" aria-hidden="true"></video><span class="tag tl">16:9</span><span class="tag tr">1080p</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="mini-body">
-            <div class="mini-head"><h3>Walkthrough</h3></div>
+            <div class="mini-head"><h3>Walkthrough</h3><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Clean, ambient</li><li>Premium visual / Premium sound</li><li>Fastest turnaround</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Select <span class="arr">→</span></a>
           </div>
@@ -1185,7 +1202,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg v">
           <button type="button" class="stage" data-video="media/social-reel-neuberend.mp4" data-poster="media/social-reel-neuberend.jpg" data-title="Social Reel · sample edit" aria-label="Play the Social Reel sample with sound"><span class="frame v has-video"><img class="cv" src="media/social-reel-neuberend.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/social-reel-neuberend.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Social Reel<span class="ai-tag">AI</span></h3><p class="price"><s class="was">$130</s><span class="now">$110</span><span class="off">&minus;$20</span></p></div>
+            <div class="pkg-head"><h3>Social Reel<span class="ai-tag">AI</span></h3><p class="price"><s class="was">$130</s><span class="now">$110</span><span class="off">&minus;$20</span></p><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Fast, beat-synced</li><li>Kinetic captions</li><li>Reels, TikTok, Shorts</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1194,7 +1211,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg v">
           <button type="button" class="stage" data-video="media/agent-branding.mp4" data-poster="media/agent-branding.jpg" data-title="Agent Branding · sample edit" aria-label="Play the Agent Branding sample with sound"><span class="frame v has-video"><img class="cv" src="media/agent-branding.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/agent-branding.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Agent Branding</h3><p class="price"><s class="was">$150</s><span class="now">$130</span><span class="off">&minus;$20</span></p></div>
+            <div class="pkg-head"><h3>Agent Branding</h3><p class="price"><s class="was">$150</s><span class="now">$130</span><span class="off">&minus;$20</span></p><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Talking head + b-roll</li><li>Text-driven, subtitled</li><li>Authority &amp; reach</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1203,7 +1220,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg v">
           <button type="button" class="stage" data-video="media/viral-cut.mp4" data-poster="media/viral-cut.jpg" data-title="Viral Cut · sample edit" aria-label="Play the Viral Cut sample with sound"><span class="frame v has-video"><img class="cv" src="media/viral-cut.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/viral-cut.mp4" aria-hidden="true"></video><span class="tag tl">9:16</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Viral Cut<span class="ai-tag">AI</span></h3><p class="price"><s class="was">$180</s><span class="now">$160</span><span class="off">&minus;$20</span></p></div>
+            <div class="pkg-head"><h3>Viral Cut<span class="ai-tag">AI</span></h3><p class="price"><s class="was">$180</s><span class="now">$160</span><span class="off">&minus;$20</span></p><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Hook in the first second</li><li>Trend-driven, bold captions</li><li>Built for shares &amp; reach</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1212,7 +1229,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg h">
           <button type="button" class="stage" data-video="media/cinematic-listing.mp4" data-poster="media/cinematic-listing.jpg" data-title="Cinematic Listing · sample edit" aria-label="Play the Cinematic Listing sample with sound"><span class="frame h has-video fit" style="--ar:16/9"><span class="fill" aria-hidden="true"></span><img class="cv" src="media/cinematic-listing.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/cinematic-listing.mp4" aria-hidden="true"></video><span class="tag tl">16:9</span><span class="tag tr">4K</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Cinematic Listing</h3><p class="price"><s class="was">$150</s><span class="now">$130</span><span class="off">&minus;$20</span></p></div>
+            <div class="pkg-head"><h3>Cinematic Listing</h3><p class="price"><s class="was">$150</s><span class="now">$130</span><span class="off">&minus;$20</span></p><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Story-led, cinematic</li><li>Graded &amp; sound-designed</li><li>Premium visual</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1221,7 +1238,7 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
         <article class="pkg h">
           <button type="button" class="stage" data-video="media/walkthrough.mp4" data-poster="media/walkthrough.jpg" data-title="Walkthrough · sample edit" aria-label="Play the Walkthrough sample with sound"><span class="frame h has-video"><img class="cv" src="media/walkthrough.jpg" alt="" loading="lazy" decoding="async"><video class="pv" muted loop playsinline preload="none" data-src="media/prev/walkthrough.mp4" aria-hidden="true"></video><span class="tag tl">16:9</span><span class="tag tr">1080p</span><span class="play" aria-hidden="true"></span></span></button>
           <div class="pkg-body">
-            <div class="pkg-head"><h3>Walkthrough</h3><p class="price"><s class="was">$120</s><span class="now">$100</span><span class="off">&minus;$20</span></p></div>
+            <div class="pkg-head"><h3>Walkthrough</h3><p class="price"><s class="was">$120</s><span class="now">$100</span><span class="off">&minus;$20</span></p><span class="sale-tag">Sale off</span></div>
             <ul class="ticks"><li>Clean, ambient</li><li>Premium visual / Premium sound</li><li>Fastest turnaround</li></ul>
             <a class="btn btn-line" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book this edit <span class="arr">→</span></a>
           </div>
@@ -1702,8 +1719,15 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
   function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
   function nameOf(card){var h=card.querySelector('h3');if(!h)return {name:'',ai:false};var ai=h.querySelector('.ai-tag');var n=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).replace(/\s+/g,' ').replace(/\bAI$/,'').trim();return {name:n,ai:!!ai}}
   function cardFor(name){return [].slice.call(document.querySelectorAll('.pkg')).find(function(k){return nameOf(k).name===name})}
-  function priceFor(name){var c=cardFor(name);if(!c)return '';return txt(c.querySelector('.price .now')||c.querySelector('.price'))}
-  function wasFor(name){var c=cardFor(name);var w=c&&c.querySelector('.price .was');return w?txt(w):''}
+  function saleOn(){return !!(window.N4_SALE&&window.N4_SALE.on)}
+  function priceFor(name){
+    var c=cardFor(name);if(!c)return '';
+    var p=c.querySelector('.price');if(!p)return '';
+    var was=p.querySelector('.was');
+    if(!saleOn()&&was)return txt(was);
+    return txt(p.querySelector('.now')||p);
+  }
+  function wasFor(name){if(!saleOn())return '';var c=cardFor(name);var w=c&&c.querySelector('.price .was');return w?txt(w):''}
   function ticks(card){return [].slice.call(card.querySelectorAll('.ticks li, .tier ul li')).map(txt)}
   function ref(prefix,name){return prefix+'-'+name.toUpperCase().replace(/[^A-Z0-9]+/g,'').slice(0,12)}
   function num(s){return parseFloat(String(s).replace(/[^0-9.]/g,''))||0}
