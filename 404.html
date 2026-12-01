@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>N4.CREATIVES.</title>
+<script>
+(function(){
+  var ok=['home','work','packages','retainer','why','process','contact'];
+  var parts=location.pathname.replace(/\/$/,'').split('/');
+  var t=parts.pop()||'';
+  var base=location.hostname.indexOf('github.io')>-1?'/'+(parts[1]||'')+'/':'/';
+  location.replace(base+(ok.indexOf(t)>-1?'#'+t:''));
+})();
+</script>
+</head><body style="background:#0C0B09"></body></html>

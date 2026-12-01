@@ -820,6 +820,18 @@ video.pv.on{opacity:1}
 img.cv{opacity:0;transition:opacity .45s ease}
 img.cv.ld{opacity:1}
 @media (prefers-reduced-motion:reduce){img.cv{transition:none}}
+
+/* Sticky CTA bar - phones only (most visitors arrive from Instagram on mobile) */
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--ink) 88%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  transform:translateY(115%);transition:transform .32s ease;pointer-events:none}
+.mcta.on{transform:translateY(0);pointer-events:auto}
+.mcta .btn{flex:1;min-width:0;min-height:46px;padding:0 14px;gap:8px;font-size:11.5px;letter-spacing:.12em}
+@media (max-width:700px){.mcta{display:flex}body.has-mcta .foot-base{padding-bottom:64px}}
+@media (prefers-reduced-motion:reduce){.mcta{transition:none}}
 </style>
 
 <header class="nav" id="nav">
@@ -1411,6 +1423,12 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
   </div>
 </footer>
 
+<!-- Sticky CTA bar: phones only, appears once the hero is scrolled past -->
+<div class="mcta" id="mcta">
+  <a class="btn btn-ghost" href="#work">See the work</a>
+  <a class="btn btn-solid" href="https://ig.me/m/n4.creatives.re" target="_blank" rel="noopener">Book a call <span class="arr">&#8594;</span></a>
+</div>
+
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Sample video" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Close video">×</button>
   <figure class="lb-fig">
@@ -1452,12 +1470,36 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
   window.addEventListener('resize',function(){if(window.innerWidth>920&&!panel.hidden)setMenu(false)});
 
 
-  /* Pages: show one view per tab, like separate pages */
+  /* Pages: show one view per tab, like separate pages.
+     Every tab now has a real URL (/work/, /packages/, ...) instead of a #hash,
+     so each one is counted as its own page view in analytics and can be linked
+     to directly. Old #hash links still work and are upgraded to the path. */
   var ROUTES=['home','work','packages','why'];
+  var TOKENS=['home','work','packages','retainer','why','process','contact'];
   var views=[].slice.call(document.querySelectorAll('.view')), cta=document.querySelector('.cta');
-  function current(){var r=(location.hash||'').replace('#','');if(r==='process')return 'why';if(r==='contact')return 'home';return ROUTES.indexOf(r)<0?'home':r}
+  var last=null;
+  var BASE=(function(){
+    var p=location.pathname.replace(/index\.html$/,'');
+    var m=p.match(/^(.*\/)(?:home|work|packages|retainer|why|process|contact|request)\/?$/);
+    if(m)return m[1];
+    return p.charAt(p.length-1)==='/'?p:p+'/';
+  })();
+  function url(t){return BASE+(t==='home'?'':t+'/')}
+  function token(){
+    var h=(location.hash||'').replace('#','');
+    if(h)return TOKENS.indexOf(h)<0?'home':h;
+    var p=location.pathname.replace(/index\.html$/,'');
+    if(p.indexOf(BASE)===0)p=p.slice(BASE.length);
+    p=p.replace(/\/$/,'');
+    if(p==='request')return last||'home';
+    return TOKENS.indexOf(p)<0?'home':p;
+  }
+  function current(){var r=token();if(r==='process')return 'why';if(r==='contact')return 'home';return ROUTES.indexOf(r)<0?'home':r}
   function replay(el){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
-  function route(){
+  function route(force){
+    var t=token();
+    if(!force&&t===last)return;
+    last=t;
     var r=current();
     views.forEach(function(v){var on=v.getAttribute('data-view')===r;v.hidden=!on;if(on)replay(v)});
     if(r==='contact')replay(cta);
@@ -1466,18 +1508,35 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
       if(a.getAttribute('data-nav')===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
     window.scrollTo({top:0,left:0,behavior:'instant'});
-    if(location.hash==='#contact'&&cta)setTimeout(function(){cta.scrollIntoView({behavior:'instant'})},0);
-    if(location.hash==='#process'){var ps=document.getElementById('process');if(ps)setTimeout(function(){ps.scrollIntoView({behavior:'instant'})},0)}
+    if(t==='contact'&&cta)setTimeout(function(){cta.scrollIntoView({behavior:'instant'})},0);
+    if(t==='process'){var ps=document.getElementById('process');if(ps)setTimeout(function(){ps.scrollIntoView({behavior:'instant'})},0)}
     if(r==='home')setTimeout(function(){window.dispatchEvent(new Event('resize'))},0);
   }
-  window.addEventListener('hashchange',route);
+  function navigate(t,replace){
+    try{history[replace?'replaceState':'pushState']({n4:t},'',url(t)+location.search)}
+    catch(e){location.hash='#'+t;return}
+    route();
+  }
+  window.n4={base:BASE,nav:navigate,route:route};
+  window.addEventListener('popstate',function(){route()});
+  window.addEventListener('hashchange',function(){
+    var h=(location.hash||'').replace('#','');
+    if(h&&TOKENS.indexOf(h)>-1)navigate(h,true);else route();
+  });
   document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]');
-    if(a&&a.getAttribute('href').slice(1)===current()&&ROUTES.indexOf(a.getAttribute('href').slice(1))>-1){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var t=a.getAttribute('href').slice(1);
+    if(TOKENS.indexOf(t)<0)return;
+    e.preventDefault();
+    if(t===token()){window.scrollTo({top:0,behavior:'smooth'});return}
+    navigate(t);
   });
   var cue=document.querySelector('.hero-scroll');
   if(cue)cue.addEventListener('click',function(){var n=document.querySelector('[data-view="home"] .home-pkgs');if(n)n.scrollIntoView({behavior:'smooth'})});
-  route();
+  (function(){
+    var h=(location.hash||'').replace('#','');
+    if(h&&TOKENS.indexOf(h)>-1)navigate(h,true);else route(true);
+  })();
 
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1793,5 +1852,58 @@ window.N4_LQ={"media/agent-branding-andrew.jpg":"data:image/jpeg;base64,/9j/4AAQ
     var a=e.target.closest('a[href^="https://ig.me/"]');if(!a||a.closest('#req')||a.hasAttribute('data-direct'))return;
     e.preventDefault();open(a);
   });
+})();
+</script>
+
+<script>
+/* Conversion tracking + sticky CTA bar.
+   Cloudflare Web Analytics only counts page views, so the two moments that
+   matter are given their own URL: opening the request sheet (/request/) and
+   handing the visitor over to Instagram (/request/instagram/). */
+(function(){
+  var req=document.getElementById('req');
+  var base=(window.n4&&window.n4.base)||'/';
+  function push(path){try{history.pushState({n4req:1},'',base+path+location.search)}catch(e){}}
+
+  if(req&&window.MutationObserver){
+    var shown=!req.hidden;
+    new MutationObserver(function(){
+      var now=!req.hidden;
+      if(now===shown)return;
+      shown=now;
+      if(now)push('request/');
+      else if(history.state&&history.state.n4req)history.back();
+    }).observe(req,{attributes:true,attributeFilter:['hidden']});
+
+    window.addEventListener('popstate',function(){
+      if(!req.hidden&&!(history.state&&history.state.n4req)){
+        var x=document.getElementById('reqX');if(x)x.click();
+      }
+    });
+
+    /* The Instagram button keeps its real href (universal links must stay a
+       direct user click); we only log the hand-off. The sheet stays open. */
+    var go=document.getElementById('reqGo');
+    if(go)go.addEventListener('click',function(){push('request/instagram/')});
+  }
+
+  var bar=document.getElementById('mcta');
+  if(bar){
+    var lb=document.getElementById('lb');
+    document.body.classList.add('has-mcta');
+    function upd(){
+      var blocked=(lb&&!lb.hidden)||(req&&!req.hidden);
+      var past=window.scrollY>Math.min(560,window.innerHeight*0.65);
+      bar.classList.toggle('on',!!past&&!blocked);
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    if(window.MutationObserver){
+      var mo=new MutationObserver(upd);
+      if(lb)mo.observe(lb,{attributes:true,attributeFilter:['hidden']});
+      if(req)mo.observe(req,{attributes:true,attributeFilter:['hidden']});
+    }
+    upd();
+  }
 })();
 </script>
